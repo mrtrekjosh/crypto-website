@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Crypto Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        .message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .link a:hover {
+            text-decoration: underline;
+        }
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        .toggle-form a {
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Sign Up Form -->
+        <div id="signupForm">
+            <h1>🚀 Join Us</h1>
+            <p class="subtitle">Create your account to get started</p>
+            
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="John Doe" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupPassword">Password (min 6 characters)</label>
+                <input type="password" id="signupPassword" placeholder="Create a strong password" required minlength="6">
+            </div>
+            
+            <button id="signupBtn">Create Account</button>
+            
+            <div id="signupMessage" class="message"></div>
+            
+            <div class="toggle-form">
+                Already have an account? <a id="goToLogin">Login here</a>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="hidden">
+            <h1>🔐 Welcome Back</h1>
+            <p class="subtitle">Login to your account</p>
+            
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            
+            <button id="loginBtn">Login</button>
+            
+            <div id="loginMessage" class="message"></div>
+            
+            <div class="link">
+                <a id="forgotPasswordLink">Forgot your password?</a>
+            </div>
+            
+            <div class="toggle-form">
+                Don't have an account? <a id="goToSignup">Sign up here</a>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgotForm" class="hidden">
+            <h1>🔑 Reset Password</h1>
+            <p class="subtitle">We'll send you a reset link</p>
+            
+            <div class="form-group">
+                <label for="resetEmail">Email Address</label>
+                <input type="email" id="resetEmail" placeholder="you@example.com" required>
+            </div>
+            
+            <button id="resetBtn">Send Reset Link</button>
+            
+            <div id="resetMessage" class="message"></div>
+            
+            <div class="toggle-form">
+                <a id="backToLogin">Back to Login</a>
+            </div>
+        </div>
+
+        <!-- Dashboard (Hidden until login) -->
+        <div id="dashboard" class="hidden">
+            <h1>✅ Welcome!</h1>
+            <p class="subtitle" id="userName">User</p>
+            <button id="logoutBtn" style="background: #dc3545;">Logout</button>
+            <div id="dashboardMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // IMPORTANT: You MUST replace these with YOUR actual values
+        // ============================================================
+        const SUPABASE_URL = "https://YOUR_PROJECT_URL.supabase.co";
+        const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+        
+        // ============================================================
+        // DO NOT CHANGE ANYTHING BELOW THIS LINE
+        // ============================================================
+        
+        // DOM Elements
+        const signupForm = document.getElementById('signupForm');
+        const loginForm = document.getElementById('loginForm');
+        const forgotForm = document.getElementById('forgotForm');
+        const dashboard = document.getElementById('dashboard');
+        
+        const signupBtn = document.getElementById('signupBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        const goToLogin = document.getElementById('goToLogin');
+        const goToSignup = document.getElementById('goToSignup');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const backToLogin = document.getElementById('backToLogin');
+        
+        const signupMessage = document.getElementById('signupMessage');
+        const loginMessage = document.getElementById('loginMessage');
+        const resetMessage = document.getElementById('resetMessage');
+        const dashboardMessage = document.getElementById('dashboardMessage');
+        const userName = document.getElementById('userName');
+
+        // Helper function to show/hide forms
+        function showForm(formToShow) {
+            signupForm.classList.add('hidden');
+            loginForm.classList.add('hidden');
+            forgotForm.classList.add('hidden');
+            dashboard.classList.add('hidden');
+            formToShow.classList.remove('hidden');
+            // Clear messages
+            document.querySelectorAll('.message').forEach(m => {
+                m.className = 'message';
+                m.style.display = 'none';
+            });
+        }
+
+        // Helper function to show messages
+        function showMessage(element, text, type = 'success') {
+            element.textContent = text;
+            element.className = `message ${type}`;
+            element.style.display = 'block';
+        }
+
+        // Helper function to call Supabase API
+        async function callSupabase(endpoint, method = 'GET', body = null) {
+            const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
+            const headers = {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json'
+            };
+            
+            const options = {
+                method: method,
+                headers: headers
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+            
+            const response = await fetch(url, options);
+            const data = await response.json();
+            return { data, status: response.status };
+        }
+
+        // ============================================================
+        // SIGN UP FUNCTION
+        // ============================================================
+        signupBtn.addEventListener('click', async function() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            
+            if (!name || !email || !password) {
+                showMessage(signupMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(signupMessage, 'Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Creating account...';
+            
+            try {
+                // Check if user already exists
+                const check = await callSupabase(`users?email=eq.${encodeURIComponent(email)}&select=email`);
+                
+                if (check.data && check.data.length > 0) {
+                    showMessage(signupMessage, 'This email is already registered. Please login.', 'error');
+                    signupBtn.disabled = false;
+                    signupBtn.textContent = 'Create Account';
+                    return;
+                }
+                
+                // Generate verification token
+                const token = Math.random().toString(36).substring(2) + Date.now().toString(36);
+                const expiresAt = new Date();
+                expiresAt.setHours(expiresAt.getHours() + 24); // Token expires in 24 hours
+                
+                // Create user
+                const userData = {
+                    email: email,
+                    password_hash: password, // In production, you'd hash this properly
+                    full_name: name,
+                    email_confirmed: false
+                };
+                
+                const createUser = await callSupabase('users', 'POST', userData);
+                
+                if (createUser.status !== 201) {
+                    showMessage(signupMessage, 'Error creating account: ' + JSON.stringify(createUser.data), 'error');
+                    signupBtn.disabled = false;
+                    signupBtn.textContent = 'Create Account';
+                    return;
+                }
+                
+                // Save verification token
+                const tokenData = {
+                    email: email,
+                    token: token,
+                    expires_at: expiresAt.toISOString()
+                };
+                
+                await callSupabase('email_verifications', 'POST', tokenData);
+                
+                // In a real app with Resend, you'd send an email here
+                // For now, we show the token in the message (for testing)
+                showMessage(signupMessage, 
+                    `✅ Account created! Please check your email to verify. \n\n(For testing, use this verification link: ${window.location.origin}?verify=${token}&email=${encodeURIComponent(email)})`, 
+                    'success'
+                );
+                
+                // Clear form
+                document.getElementById('signupName').value = '';
+                document.getElementById('signupEmail').value = '';
+                document.getElementById('signupPassword').value = '';
+                
+                // Auto-verify for testing (remove this in production)
+                // This is just to make testing easier
+                setTimeout(() => {
+                    verifyEmail(email, token);
+                }, 1000);
+                
+            } catch (error) {
+                showMessage(signupMessage, 'Network error: ' + error.message, 'error');
+            }
+            
+            signupBtn.disabled = false;
+            signupBtn.textContent = 'Create Account';
+        });
+
+        // ============================================================
+        // EMAIL VERIFICATION FUNCTION
+        // ============================================================
+        async function verifyEmail(email, token) {
+            try {
+                // Find the verification record
+                const check = await callSupabase(
+                    `email_verifications?email=eq.${encodeURIComponent(email)}&token=eq.${token}&used=eq.false&select=*`
+                );
+                
+                if (!check.data || check.data.length === 0) {
+                    showMessage(signupMessage, 'Invalid or expired verification link', 'error');
+                    return;
+                }
+                
+                const record = check.data[0];
+                const expiresAt = new Date(record.expires_at);
+                const now = new Date();
+                
+                if (expiresAt < now) {
+                    showMessage(signupMessage, 'Verification link has expired. Please sign up again.', 'error');
+                    return;
+                }
+                
+                // Mark token as used
+                await callSupabase(
+                    `email_verifications?id=eq.${record.id}`,
+                    'PATCH',
+                    { used: true }
+                );
+                
+                // Update user to confirmed
+                await callSupabase(
+                    `users?email=eq.${encodeURIComponent(email)}`,
+                    'PATCH',
+                    { email_confirmed: true }
+                );
+                
+                showMessage(signupMessage, '✅ Email verified successfully! You can now login.', 'success');
+                
+            } catch (error) {
+                console.error('Verification error:', error);
+            }
+        }
+
+        // ============================================================
+        // LOGIN FUNCTION
+        // ============================================================
+        loginBtn.addEventListener('click', async function() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showMessage(loginMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            
+            try {
+                // Find user
+                const user = await callSupabase(
+                    `users?email=eq.${encodeURIComponent(email)}&select=*`
+                );
+                
+                if (!user.data || user.data.length === 0) {
+                    showMessage(loginMessage, 'No account found with this email', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login';
+                    return;
+                }
+                
+                const userData = user.data[0];
+                
+                // Check if email is confirmed
+                if (!userData.email_confirmed) {
+                    showMessage(loginMessage, 'Please verify your email first. Check your inbox.', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login';
+                    return;
+                }
+                
+                // Check password (in production, use proper hashing)
+                if (userData.password_hash !== password) {
+                    showMessage(loginMessage, 'Incorrect password', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login';
+                    return;
+                }
+                
+                // Login successful
+                showMessage(loginMessage, '✅ Login successful!', 'success');
+                userName.textContent = `Welcome, ${userData.full_name}!`;
+                showForm(dashboard);
+                
+                // Clear login form
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                
+            } catch (error) {
+                showMessage(loginMessage, 'Network error: ' + error.message, 'error');
+            }
+            
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Login';
+        });
+
+        // ============================================================
+        // FORGOT PASSWORD FUNCTION
+        // ============================================================
+        resetBtn.addEventListener('click', async function() {
+            const email = document.getElementById('resetEmail').value.trim();
+            
+            if (!email) {
+                showMessage(resetMessage, 'Please enter your email', 'error');
+                return;
+            }
+            
+            resetBtn.disabled = true;
+            resetBtn.textContent = 'Sending...';
+            
+            try {
+                // Check if user exists
+                const user = await callSupabase(
+                    `users?email=eq.${encodeURIComponent(email)}&select=email`
+                );
+                
+                if (!user.data || user.data.length === 0) {
+                    showMessage(resetMessage, 'No account found with this email', 'error');
+                    resetBtn.disabled = false;
+                    resetBtn.textContent = 'Send Reset Link';
+                    return;
+                }
+                
+                // Generate reset token
+                const token = Math.random().toString(36).substring(2) + Date.now().toString(36);
+                const expiresAt = new Date();
+                expiresAt.setHours(expiresAt.getHours() + 1); // Expires in 1 hour
+                
+                // Save reset token
+                const tokenData = {
+                    email: email,
+                    token: token,
+                    expires_at: expiresAt.toISOString()
+                };
+                
+                await callSupabase('password_resets', 'POST', tokenData);
+                
+                // In production, send email with Resend here
+                showMessage(resetMessage, 
+                    `✅ Password reset link sent! \n\n(For testing, use this link: ${window.location.origin}?reset=${token}&email=${encodeURIComponent(email)})`,
+                    'success'
+                );
+                
+                document.getElementById('resetEmail').value = '';
+                
+                // Auto-process reset for testing (remove in production)
+                setTimeout(() => {
+                    processPasswordReset(email, token);
+                }, 1000);
+                
+            } catch (error) {
+                showMessage(resetMessage, 'Network error: ' + error.message, 'error');
+            }
+            
+            resetBtn.disabled = false;
+            resetBtn.textContent = 'Send Reset Link';
+        });
+
+        // ============================================================
+        // PROCESS PASSWORD RESET (For testing)
+        // ============================================================
+        async function processPasswordReset(email, token) {
+            try {
+                const check = await callSupabase(
+                    `password_resets?email=eq.${encodeURIComponent(email)}&token=eq.${token}&used=eq.false&select=*`
+                );
+                
+                if (!check.data || check.data.length === 0) {
+                    showMessage(resetMessage, 'Invalid or expired reset link', 'error');
+                    return;
+                }
+                
+                const record = check.data[0];
+                const expiresAt = new Date(record.expires_at);
+                const now = new Date();
+                
+                if (expiresAt < now) {
+                    showMessage(resetMessage, 'Reset link has expired. Please try again.', 'error');
+                    return;
+                }
+                
+                // Mark token as used
+                await callSupabase(
+                    `password_resets?id=eq.${record.id}`,
+                    'PATCH',
+                    { used: true }
+                );
+                
+                // For testing, set password to 'newpassword123'
+                await callSupabase(
+                    `users?email=eq.${encodeURIComponent(email)}`,
+                    'PATCH',
+                    { password_hash: 'newpassword123' }
+                );
+                
+                showMessage(resetMessage, '✅ Password has been reset to: newpassword123 (for testing). Please login with this password.', 'success');
+                
+            } catch (error) {
+                console.error('Reset error:', error);
+            }
+        }
+
+        // ============================================================
+        // LOGOUT FUNCTION
+        // ============================================================
+        logoutBtn.addEventListener('click', function() {
+            showForm(loginForm);
+            showMessage(loginMessage, 'You have been logged out', 'success');
+        });
+
+        // ============================================================
+        // FORM NAVIGATION
+        // ============================================================
+        goToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            showForm(loginForm);
+        });
+        
+        goToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            showForm(signupForm);
+        });
+        
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            showForm(forgotForm);
+        });
+        
+        backToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            showForm(loginForm);
+        });
+
+        // ============================================================
+        // CHECK FOR VERIFICATION/RESET IN URL
+        // ============================================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const verifyToken = urlParams.get('verify');
+        const verifyEmailParam = urlParams.get('email');
+        const resetToken = urlParams.get('reset');
+        const resetEmailParam = urlParams.get('email');
+        
+        if (verifyToken && verifyEmailParam) {
+            showForm(signupForm);
+            verifyEmail(verifyEmailParam, verifyToken);
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        
+        if (resetToken && resetEmailParam) {
+            showForm(forgotForm);
+            processPasswordReset(resetEmailParam, resetToken);
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // Show login form by default
+        showForm(loginForm);
+        
+        console.log('🚀 Website is running!');
+        console.log('📧 For testing, verification tokens will appear in messages.');
+        console.log('🔑 In production, you would integrate Resend for real emails.');
+    </script>
+</body>
+</html>
